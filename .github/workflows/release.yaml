@@ -62,6 +62,10 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
       - name: Generate changelog
         id: git-cliff
         uses: orhun/git-cliff-action@v4
