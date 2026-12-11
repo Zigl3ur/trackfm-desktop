@@ -26,11 +26,13 @@ body = """
 footer = """
 {% for release in releases %}
 ## Contributors
-{% for c in release.github.contributors | unique(attribute="username") %}
-<a href="https://github.com/{{ c.username }}"><img src="https://github.com/{{ c.username }}.png?size=40" width="40" height="40" alt="{{ c.username }}" title="{{ c.username }}"></a>
-{%- endfor %}
+
+{% for c in release.github.contributors | unique(attribute="username") -%}
+- @{{ c.username }}
+{% endfor %}
 {% endfor %}
 """
+
 # Remove leading and trailing whitespaces from the changelog's body.
 trim = true
 # Render body even when there are no releases to process.
