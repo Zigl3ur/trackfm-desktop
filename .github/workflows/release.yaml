@@ -48,3 +48,23 @@ jobs:
             - name: Build wails
               id: build
               run: wails3 build
+
+            - name: Upload artifact
+              uses: actions/upload-artifact@v4
+              with:
+                  name: app-${{ matrix.artifact }}
+                  path: bin/*
+    release:
+        needs: build
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/download-artifact@v4
+              with:
+                  path: bin
+                  merge-multiple: true
+
+            - uses: softprops/action-gh-release@v2
+              with:
+                  files: bin/*
+                  generate_release_notes: true
+                  prerelease: ${{ contains(github.ref_name, '-') }}
