@@ -47,7 +47,7 @@ jobs:
 
             - name: Build wails
               id: build
-              run: wails3 build
+              run: wails3 package
 
             - name: Upload artifact
               uses: actions/upload-artifact@v4
