@@ -85,4 +85,5 @@ jobs:
         with:
           files: bin/*
           body: ${{ steps.git-cliff.outputs.content }}
+          generate_release_notes: true
           prerelease: ${{ contains(github.ref_name, '-alpha') || contains(github.ref_name, '-beta') || contains(github.ref_name, '-rc') }}
