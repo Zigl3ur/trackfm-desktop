@@ -47,4 +47,4 @@ jobs:
 
             - name: Build wails
               id: build
-              run: wails3 build --name ${{ matrix.build.name }} --platform ${{ matrix.build.platform }}
+              run: wails3 build
