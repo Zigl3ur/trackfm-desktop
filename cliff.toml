@@ -15,10 +15,11 @@ body = """
 {% endif %}\
 {% for entry in commits | commit_groups(groups=commit_parsers_groups) %}
     ### {{ entry.group | striptags | trim | upper_first }}
-    {% for commit in entry.commits %}
+       {% for commit in entry.commits %}
         - {% if commit.scope %}*({{ commit.scope }})* {% endif %}\
             {% if commit.breaking %}[**breaking**] {% endif %}\
             {{ commit.message | upper_first }}\
+            {% if commit.author.name %} by @{{ commit.author.name }}{% endif %}\
     {% endfor %}
 {% endfor %}
 """
@@ -64,11 +65,11 @@ protect_breaking_commits = false
 commit_parsers = [
     { message = "^feat", group = "<!-- 0 --> Features" },
     { message = "^fix", group = "<!-- 1 --> Fixes" },
-    { message = "^doc", group = "<!-- 3 -->📚 Documentation" },
-    { message = "^perf", group = "<!-- 4 -->⚡ Performance" },
-    { message = "^refactor", group = "<!-- 2 -->🚜 Refactor" },
-    { message = "^style", group = "<!-- 5 -->🎨 Styling" },
-    { message = "^test", group = "<!-- 6 -->🧪 Testing" },
+    { message = "^doc", group = "<!-- 3 --> Documentation" },
+    { message = "^perf", group = "<!-- 4 --> Performance" },
+    { message = "^refactor", group = "<!-- 2 --> Refactor" },
+    { message = "^style", group = "<!-- 5 --> Styling" },
+    { message = "^test", group = "<!-- 6 --> Testing" },
     { message = "^chore\\(release\\): prepare for", skip = true },
     { message = "^chore\\(deps.*\\)", skip = true },
     { message = "^chore\\(pr\\)", skip = true },
