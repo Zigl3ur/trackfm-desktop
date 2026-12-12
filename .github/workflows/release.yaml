@@ -74,6 +74,7 @@ jobs:
           args: --latest --strip header
         env:
           OUTPUT: CHANGELOG.md
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPO: ${{ github.repository }}
 
       - uses: actions/download-artifact@v8
